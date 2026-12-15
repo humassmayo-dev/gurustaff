@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direktori Guru & Staff - SMAN 1 Yosowilangun</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --gold: #d97706;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.14);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 3rem;
+    }
+
+    /* Header Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: white;
+      padding: 2.75rem 1.25rem 4.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(59,130,246,0.3) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Search & Filter Bar */
+    .controls-wrapper {
+      margin-top: -2.4rem;
+      position: relative;
+      z-index: 10;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      width: 18px;
+      height: 18px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.65rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      transition: all 0.2s;
+      background: #f8fafc;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    .stats-pill {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .stats-pill span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Filter Chips */
+    .filter-chips {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      padding: 0.45rem 0.95rem;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Section Titles */
+    .section-header {
+      margin: 2.25rem 0 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Principal Featured Card */
+    .principal-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.75rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .principal-card::after {
+      content: "PIMPINAN SEKOLAH";
+      position: absolute;
+      top: 16px;
+      right: -34px;
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 4px 40px;
+      transform: rotate(35deg);
+      letter-spacing: 0.8px;
+    }
+
+    .principal-avatar {
+      width: 115px;
+      height: 115px;
+      border-radius: 20px;
+      object-fit: cover;
+      object-position: top;
+      border: 3px solid #f59e0b;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #b45309;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.18);
+      overflow: hidden;
+    }
+
+    .principal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .principal-info h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .principal-role {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    .principal-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: #cbd5e1;
+    }
+
+    .card-banner {
+      height: 170px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Vertical Subject Ribbon */
+    .subject-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      z-index: 2;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .waka-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #0f172a;
+      color: #fbbf24;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      z-index: 2;
+      letter-spacing: 0.3px;
+    }
+
+    .avatar-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: -24px;
+      z-index: 2;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .card-body {
+      padding: 2.1rem 1.15rem 1.25rem;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+      line-height: 1.35;
+    }
+
+    .card-role {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-footer {
+      border-top: 1px dashed var(--border);
+      padding-top: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Subject Gradient Themes */
+    .theme-bindo { background: linear-gradient(135deg, #c026d3, #9333ea); color: #9333ea; }
+    .theme-bing { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #6d28d9; }
+    .theme-mtk { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #dc2626; }
+    .theme-pai { background: linear-gradient(135deg, #16a34a, #15803d); color: #16a34a; }
+    .theme-pjok { background: linear-gradient(135deg, #059669, #047857); color: #059669; }
+    .theme-bk { background: linear-gradient(135deg, #be185d, #881337); color: #be185d; }
+    .theme-kimia { background: linear-gradient(135deg, #f97316, #ea580c); color: #ea580c; }
+    .theme-fisika { background: linear-gradient(135deg, #eab308, #ca8a04); color: #b45309; }
+    .theme-biologi { background: linear-gradient(135deg, #a855f7, #7e22ce); color: #7e22ce; }
+    .theme-ekonomi { background: linear-gradient(135deg, #0284c7, #0369a1); color: #0284c7; }
+    .theme-sejarah { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #2563eb; }
+    .theme-geografi { background: linear-gradient(135deg, #b45309, #78350f); color: #92400e; }
+    .theme-sosiologi { background: linear-gradient(135deg, #64748b, #475569); color: #475569; }
+    .theme-seni { background: linear-gradient(135deg, #f59e0b, #d97706); color: #d97706; }
+    .theme-ppkn { background: linear-gradient(135deg, #f43f5e, #e11d48); color: #e11d48; }
+    .theme-tas { background: linear-gradient(135deg, #1e3a8a, #172554); color: #1e3a8a; }
+
+    /* Modal Detail */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      animation: slideUp 0.25s ease;
+    }
+
+    .modal-header {
+      height: 120px;
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      padding: 1rem;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.25);
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover {
+      background: rgba(0,0,0,0.45);
+    }
+
+    .modal-body {
+      padding: 0 1.5rem 1.75rem;
+      text-align: center;
+      margin-top: -54px;
+      position: relative;
+    }
+
+    .modal-avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid #fff;
+      margin: 0 auto 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .modal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-meta {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem;
+      text-align: left;
+      font-size: 0.84rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .meta-label { color: var(--text-muted); }
+    .meta-val { font-weight: 700; color: var(--primary); text-align: right; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    @media (max-width: 600px) {
+      .principal-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+        gap: 0.9rem;
+      }
+      .card-banner { height: 140px; }
+      .avatar-circle { width: 88px; height: 88px; font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="hero-badge">
+      <i data-lucide="graduation-cap" style="width:15px;height:15px;"></i>
+      Direktori Pendidik & Tenaga Kependidikan
+    </div>
+    <h1>Guru & Staff SMAN 1 Yosowilangun</h1>
+    <p>SMAYO MANTAP REK! • Jl. Raya Kebonsari, Yosowilangun, Lumajang - Jawa Timur</p>
+  </header>
+
+  <main class="container">
+    <!-- Search & Filter -->
+    <section class="controls-wrapper">
+      <div class="search-row">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="searchInput" placeholder="Cari nama guru, staff, jabatan, atau mata pelajaran..." />
+        </div>
+        <div class="stats-pill">
+          Menampilkan <span id="visibleCount">0</span> dari <span id="totalCount">0</span> Personel
+        </div>
+      </div>
+
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-filter="all">Semua Personel</button>
+        <button class="chip" data-filter="waka">Pimpinan & Waka</button>
+        <button class="chip" data-filter="guru">Dewan Guru</button>
+        <button class="chip" data-filter="tas">Tenaga Administrasi (TAS)</button>
+        <button class="chip" data-filter="MIPA">Rumpun MIPA</button>
+        <button class="chip" data-filter="IPS">Rumpun IPS</button>
+        <button class="chip" data-filter="Bahasa">Bahasa & Seni</button>
+      </div>
+    </section>
+
+    <!-- Kepala Sekolah Section -->
+    <section id="principalSection">
+      <div class="section-header">
+        <h2>Kepala Sekolah</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="principal-card">
+        <div class="principal-avatar" id="kepsekAvatar">
+          <img
+            src="asset/gtk/01-ujang-fahmi-abdillah-s-si-m-pd.png"
+            alt="Ujang Fahmi Abdillah, S.Si., M.Pd."
+            onerror="this.outerHTML='UF'"
+          />
+        </div>
+        <div class="principal-info">
+          <div class="principal-role">Kepala Sekolah • Periode 2025 – Sekarang</div>
+          <h3>Ujang Fahmi Abdillah, S.Si., M.Pd.</h3>
+          <p class="principal-desc">Pimpinan Satuan Pendidikan SMA Negeri 1 Yosowilangun, Kabupaten Lumajang.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Direktori -->
+    <section>
+      <div class="section-header">
+        <h2 id="gridHeading">Daftar Guru & Tenaga Administrasi Sekolah</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="grid" id="directoryGrid"></div>
+
+      <div class="empty-state" id="emptyState">
+        <i data-lucide="user-x" style="width:44px;height:44px;margin-bottom:0.5rem;opacity:0.5;"></i>
+        <h3>Data tidak ditemukan</h3>
+        <p>Coba gunakan kata kunci pencarian atau filter kategori yang lain.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Profil -->
+  <div class="modal-backdrop" id="profileModal" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header" id="modalHeader">
+        <button class="close-btn" onclick="closeModal(event)" aria-label="Tutup"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-avatar" id="modalAvatar"></div>
+        <span class="modal-tag" id="modalSubject">Mapel</span>
+        <h3 class="modal-title" id="modalName">Nama Lengkap</h3>
+        <p class="modal-subtitle" id="modalRole">Jabatan</p>
+        <div class="modal-meta">
+          <div class="meta-row">
+            <span class="meta-label">Unit Kerja</span>
+            <span class="meta-val">SMAN 1 Yosowilangun</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Kategori</span>
+            <span class="meta-val" id="modalCategory">Pendidik</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Bidang / Tugas</span>
+            <span class="meta-val" id="modalTask">-</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Nomor urut (`num`) disesuaikan persis dengan penamaan file di folder asset/gtk/
+    const staffData = [
+      // WAKA & KOORDINATOR
+      { num: "02", name: "Ari Mulyaningsih, S.Pd.", role: "Waka Kurikulum & Guru Mapel Bahasa Indonesia", subject: "Bahasa Indonesia", category: "guru", rumpun: "Bahasa", isWaka: true, theme: "theme-bindo" },
+      { num: "03", name: "Ika Retno Pratiwi, S.Pd.", role: "Waka Kesiswaan & Guru Mapel PJOK", subject: "PJOK", category: "guru", rumpun: "Umum", isWaka: true, theme: "theme-pjok" },
+      { num: "04", name: "Dr. Abdul Mu'is Joenaidi, M.Pd.I.", role: "Waka Humas & Guru Mapel PAI", subject: "PAI", category: "guru", rumpun: "Umum", isWaka: true, theme: "theme-pai" },
+      { num: "05", name: "Erna Wahyuningsih, S.Psi.", role: "Waka Sarpras & Bimbingan Konseling", subject: "Bimbingan & Konseling", category: "guru", rumpun: "Umum", isWaka: true, theme: "theme-bk" },
+      { num: "06", name: "Rini Susanti", role: "Koordinator Tenaga Administrasi Sekolah", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: true, theme: "theme-tas" },
+
+      // GURU MAPEL & KEPALA LAB/PERPUS (No. 10 Suryono & No. 42 Avinia dihapus karena purna)
+      { num: "07", name: "Pipit Islamiyah, S.Pd.", role: "Kepala Laboratorium & Guru Mapel Kimia", subject: "Kimia", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-kimia" },
+      { num: "08", name: "Taufik Amin Bachtiar, S.Pd.", role: "Kepala Perpustakaan & Guru Mapel Bahasa Indonesia", subject: "Bahasa Indonesia", category: "guru", rumpun: "Bahasa", isWaka: false, theme: "theme-bindo" },
+      { num: "09", name: "Rini Setyowati, S.Pd.", role: "Guru Mapel Bahasa Inggris", subject: "Bahasa Inggris", category: "guru", rumpun: "Bahasa", isWaka: false, theme: "theme-bing" },
+      { num: "11", name: "Nuning Arifianti, S.Pd.", role: "Guru Mapel Ekonomi", subject: "Ekonomi", category: "guru", rumpun: "IPS", isWaka: false, theme: "theme-ekonomi" },
+      { num: "12", name: "Dra. Ellis Indajanik, M.M.", role: "Guru Mapel Ekonomi", subject: "Ekonomi", category: "guru", rumpun: "IPS", isWaka: false, theme: "theme-ekonomi" },
+      { num: "13", name: "Dewi Yuliana, S.Pd.", role: "Guru Mapel Sosiologi", subject: "Sosiologi", category: "guru", rumpun: "IPS", isWaka: false, theme: "theme-sosiologi" },
+      { num: "14", name: "Sukma Handayani, S.Pd.", role: "Guru Mapel Seni Budaya", subject: "Seni & Budaya", category: "guru", rumpun: "Bahasa", isWaka: false, theme: "theme-seni" },
+      { num: "15", name: "Lilik Peristiwati, M.M.", role: "Guru Mapel Fisika", subject: "Fisika", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-fisika" },
+      { num: "16", name: "Arik Hindariyanti, S.Pd.", role: "Guru Mapel Fisika", subject: "Fisika", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-fisika" },
+      { num: "17", name: "Jumari, S.Pd.", role: "Guru Mapel Matematika", subject: "Matematika", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-mtk" },
+      { num: "18", name: "Sri Lestari, S.Ag., S.Pd.I.", role: "Guru Mapel PAI", subject: "PAI", category: "guru", rumpun: "Umum", isWaka: false, theme: "theme-pai" },
+      { num: "19", name: "Farah Eka Damayanti, S.Pd.", role: "Guru Mapel Biologi", subject: "Biologi", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-biologi" },
+      { num: "20", name: "Lusi Agustinuk Wijayati, S.Pd.", role: "Guru Mapel Pendidikan Pancasila", subject: "Pend. Pancasila", category: "guru", rumpun: "Umum", isWaka: false, theme: "theme-ppkn" },
+      { num: "21", name: "Nur Itaviana, S.Pd.", role: "Guru Mapel Sejarah", subject: "Sejarah", category: "guru", rumpun: "IPS", isWaka: false, theme: "theme-sejarah" },
+      { num: "22", name: "Ria Wahyu Febtiana, S.Sn.", role: "Guru Mapel Seni & Budaya", subject: "Seni & Budaya", category: "guru", rumpun: "Bahasa", isWaka: false, theme: "theme-seni" },
+      { num: "23", name: "Zainul Gufron Syahroni, S.Pd.", role: "Guru Mapel Matematika", subject: "Matematika", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-mtk" },
+      { num: "24", name: "Widya Pranata, M.Pd.", role: "Guru Mapel Geografi", subject: "Geografi", category: "guru", rumpun: "IPS", isWaka: false, theme: "theme-geografi" },
+      { num: "25", name: "Adi Novia, S.Pd.", role: "Guru Mapel PJOK", subject: "PJOK", category: "guru", rumpun: "Umum", isWaka: false, theme: "theme-pjok" },
+      { num: "26", name: "Safarul Huda, S.Pd.", role: "Guru Mapel Fisika", subject: "Fisika", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-fisika" },
+      { num: "27", name: "Hesti Yussanti, S.Pd.", role: "Guru Mapel Biologi", subject: "Biologi", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-biologi" },
+      { num: "28", name: "Ratih Purbayu Khoirotunnisa, M.Pd.", role: "Guru Mapel Bahasa Indonesia", subject: "Bahasa Indonesia", category: "guru", rumpun: "Bahasa", isWaka: false, theme: "theme-bindo" },
+      { num: "29", name: "Dra. Juniati", role: "Guru Mapel Sejarah", subject: "Sejarah", category: "guru", rumpun: "IPS", isWaka: false, theme: "theme-sejarah" },
+      { num: "30", name: "Siti Alfiah, S.Pd.", role: "Guru Mapel Bahasa Indonesia", subject: "Bahasa Indonesia", category: "guru", rumpun: "Bahasa", isWaka: false, theme: "theme-bindo" },
+      { num: "31", name: "Indah Nuryani, S.Pd.", role: "Guru Mapel Bahasa Inggris", subject: "Bahasa Inggris", category: "guru", rumpun: "Bahasa", isWaka: false, theme: "theme-bing" },
+      { num: "32", name: "Doni Aribowo, S.Pd.", role: "Guru Mapel PJOK", subject: "PJOK", category: "guru", rumpun: "Umum", isWaka: false, theme: "theme-pjok" },
+      { num: "33", name: "Febrianto Ery Nugroho, S.Pd.", role: "Guru Mapel Sejarah", subject: "Sejarah", category: "guru", rumpun: "IPS", isWaka: false, theme: "theme-sejarah" },
+      { num: "34", name: "Sutinawati, S.Pd.", role: "Guru Mapel Bahasa Indonesia", subject: "Bahasa Indonesia", category: "guru", rumpun: "Bahasa", isWaka: false, theme: "theme-bindo" },
+      { num: "35", name: "Koyum, S.Pd.I.", role: "Guru Mapel PAI", subject: "PAI", category: "guru", rumpun: "Umum", isWaka: false, theme: "theme-pai" },
+      { num: "36", name: "Rachmawati, S.Pd.", role: "Guru Mapel Geografi", subject: "Geografi", category: "guru", rumpun: "IPS", isWaka: false, theme: "theme-geografi" },
+      { num: "37", name: "Meri Tria Susanti, S.Pd.", role: "Guru Mapel Kimia", subject: "Kimia", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-kimia" },
+      { num: "38", name: "Agung Rahmat Setyobudi, S.E.", role: "Guru Mapel Ekonomi", subject: "Ekonomi", category: "guru", rumpun: "IPS", isWaka: false, theme: "theme-ekonomi" },
+      { num: "39", name: "Elis Arista Dewi, S.Pd.", role: "Guru Mapel Matematika", subject: "Matematika", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-mtk" },
+      { num: "40", name: "Deigo Hendrawata, M.Pd.", role: "Guru Mapel Matematika", subject: "Matematika", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-mtk" },
+      { num: "41", name: "Fajarotul Murthosyiya, S.Pd.", role: "Guru Mapel Sejarah & Pendidikan Pancasila", subject: "Sejarah", category: "guru", rumpun: "IPS", isWaka: false, theme: "theme-sejarah" },
+      { num: "43", name: "Wahyu Esti Dwi Ari Hastuti, S.Psi.", role: "Guru Bimbingan Konseling", subject: "Bimbingan & Konseling", category: "guru", rumpun: "Umum", isWaka: false, theme: "theme-bk" },
+      { num: "44", name: "Achmad Zainul Arifin, S.Pd.", role: "Guru Mapel Matematika", subject: "Matematika", category: "guru", rumpun: "MIPA", isWaka: false, theme: "theme-mtk" },
+
+      // TENAGA ADMINISTRASI SEKOLAH (TAS)
+      { num: "45", name: "Bambang Suyitno", role: "Pelaksana Urusan Kebersihan Sekolah", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "46", name: "Wienda Melyana Dewi Yanthi", role: "Pelaksana Urusan Kewirausahaan Sekolah", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "47", name: "Seneman Adi Wiloto", role: "Pelaksana Urusan Kebersihan Sekolah", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "48", name: "Andilala", role: "Pelaksana Urusan Kewirausahaan Sekolah", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "49", name: "Cicin Natalia, S.Pust.", role: "Petugas Perpustakaan", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "50", name: "Eko Waluyo", role: "Pelaksana Urusan Keamanan Sekolah (Penjaga Malam)", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "51", name: "Anisa Kahfiyatul Nur Aziza, S.Kom.", role: "Operator Kepegawaian", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "52", name: "Ngariyati Ari Sriani", role: "Pelaksana Urusan Kebersihan Sekolah", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "53", name: "Ponadi", role: "Pelaksana Urusan Kebersihan Sekolah", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "54", name: "Kris Biyantoro", role: "Pelaksana Urusan Keamanan", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "55", name: "Ahmad Zakaria", role: "Tenaga Administrasi Sekolah", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "56", name: "Levita Septyandi, Amd.Kep.", role: "Petugas UKS", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "57", name: "Hendy Ramaditya, S.M.", role: "Operator Dapodik", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "58", name: "Bella Dwi Agustina", role: "Petugas Resepsionis", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "59", name: "Bunga Mariana Nur Iva", role: "Pelaksana Urusan Administrasi Persuratan/Pengarsipan, Kesiswaan & Humas", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" },
+      { num: "60", name: "Nicko Arif Kurniawan", role: "Pelaksana Urusan Keamanan", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" }
+    ];
+
+    // Pembentuk path otomatis: mis. "04" + "Dr. Abdul Mu'is Joenaidi, M.Pd.I." -> "asset/gtk/04-dr-abdul-mu-is-joenaidi-m-pd-i.jpg"
+    function getPhotoPath(person) {
+      if (person.photo) return person.photo;
+      const slug = person.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      return `asset/gtk/${person.num}-${slug}.jpg`;
+    }
+
+    const grid = document.getElementById('directoryGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterChips = document.getElementById('filterChips');
+    const visibleCountEl = document.getElementById('visibleCount');
+    const totalCountEl = document.getElementById('totalCount');
+    const emptyState = document.getElementById('emptyState');
+    const principalSection = document.getElementById('principalSection');
+
+    let activeFilter = 'all';
+
+    function getInitials(name) {
+      const clean = name.replace(/^(Dr\.|Drs\.|Dra\.)\s*/i, '').split(',')[0].trim();
+      const parts = clean.split(' ');
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function renderCards() {
+      const query = searchInput.value.toLowerCase().trim();
+      grid.innerHTML = '';
+
+      // Show/Hide Kepala Sekolah section based on filter/search
+      const showPrincipal = (activeFilter === 'all' || activeFilter === 'waka') &&
+        (query === '' || 'ujang fahmi abdillah kepala sekolah'.includes(query));
+      principalSection.style.display = showPrincipal ? 'block' : 'none';
+
+      const filtered = staffData.filter(person => {
+        const matchesSearch =
+          person.name.toLowerCase().includes(query) ||
+          person.role.toLowerCase().includes(query) ||
+          person.subject.toLowerCase().includes(query);
+
+        if (!matchesSearch) return false;
+
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'waka') return person.isWaka;
+        if (activeFilter === 'guru') return person.category === 'guru';
+        if (activeFilter === 'tas') return person.category === 'tas';
+        return person.rumpun === activeFilter;
+      });
+
+      totalCountEl.textContent = staffData.length + 1; // +1 Kepala Sekolah
+      visibleCountEl.textContent = filtered.length + (showPrincipal ? 1 : 0);
+
+      if (filtered.length === 0 && !showPrincipal) {
+        emptyState.style.display = 'block';
+      } else {
+        emptyState.style.display = 'none';
+      }
+
+      filtered.forEach((person) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.onclick = () => openModal(person);
+
+        const initials = getInitials(person.name);
+        const photoUrl = getPhotoPath(person);
+        const avatarContent = `<img src="${photoUrl}" alt="${person.name}" loading="lazy" onerror="this.outerHTML='<span>${initials}</span>'">`;
+
+        card.innerHTML = `
+          <div class="card-banner ${person.theme}">
+            <span class="subject-ribbon">${person.subject}</span>
+            ${person.isWaka ? `<span class="waka-badge">PIMPINAN / KOORD</span>` : ''}
+            <div class="avatar-circle" style="color: inherit;">
+              ${avatarContent}
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-name">${person.name}</h3>
+              <p class="card-role">${person.role}</p>
+            </div>
+            <div class="card-footer">
+              <span>Lihat Detail Profil</span>
+              <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+      notifyParentHeight();
+    }
+
+    // Filter Chip Clicks
+    filterChips.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('chip')) return;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      e.target.classList.add('active');
+      activeFilter = e.target.dataset.filter;
+      renderCards();
+    });
+
+    // Live Search
+    searchInput.addEventListener('input', renderCards);
+
+    // Modal Logic
+    function openModal(person) {
+      const modal = document.getElementById('profileModal');
+      const header = document.getElementById('modalHeader');
+      const avatar = document.getElementById('modalAvatar');
+      const initials = getInitials(person.name);
+      const photoUrl = getPhotoPath(person);
+
+      header.className = `modal-header ${person.theme}`;
+      avatar.innerHTML = `<img src="${photoUrl}" alt="${person.name}" onerror="this.outerHTML='<span style=\\'color:#0f172a\\'>${initials}</span>'">`;
+
+      document.getElementById('modalSubject').textContent = person.subject;
+      document.getElementById('modalName').textContent = person.name;
+      document.getElementById('modalRole').textContent = person.role;
+      document.getElementById('modalCategory').textContent = person.category === 'guru' ? 'Tenaga Pendidik (Guru)' : 'Tenaga Kependidikan (TAS)';
+      document.getElementById('modalTask').textContent = person.role;
+
+      modal.classList.add('open');
+    }
+
+    function closeModal(event) {
+      if (!event || event.target.id === 'profileModal' || event.currentTarget.classList.contains('close-btn')) {
+        document.getElementById('profileModal').classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Auto-resize helper for Blogspot iframe
+    function notifyParentHeight() {
+      const height = document.documentElement.scrollHeight;
+      window.parent.postMessage({ type: 'smayo-resize', height: height }, '*');
+    }
+
+    window.addEventListener('resize', notifyParentHeight);
+    renderCards();
+  </script>
+</body>
+</html>
