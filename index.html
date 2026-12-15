@@ -656,7 +656,7 @@
       <div class="principal-card">
         <div class="principal-avatar" id="kepsekAvatar">
           <img
-            src="asset/gtk/01-ujang-fahmi-abdillah-s-si-m-pd.png"
+            src="assets/gtk/01-ujang-fahmi-abdillah-s-si-m-pd.png"
             alt="Ujang Fahmi Abdillah, S.Si., M.Pd."
             onerror="this.outerHTML='UF'"
           />
@@ -716,7 +716,7 @@
   </div>
 
   <script>
-    // Nomor urut (`num`) disesuaikan persis dengan penamaan file di folder asset/gtk/
+    // Nomor urut (`num`) disesuaikan persis dengan penamaan file di folder assets/gtk/
     const staffData = [
       // WAKA & KOORDINATOR
       { num: "02", name: "Ari Mulyaningsih, S.Pd.", role: "Waka Kurikulum & Guru Mapel Bahasa Indonesia", subject: "Bahasa Indonesia", category: "guru", rumpun: "Bahasa", isWaka: true, theme: "theme-bindo" },
@@ -782,14 +782,14 @@
       { num: "60", name: "Nicko Arif Kurniawan", role: "Pelaksana Urusan Keamanan", subject: "Tenaga Administrasi Sekolah", category: "tas", rumpun: "TAS", isWaka: false, theme: "theme-tas" }
     ];
 
-    // Pembentuk path otomatis: mis. "04" + "Dr. Abdul Mu'is Joenaidi, M.Pd.I." -> "asset/gtk/04-dr-abdul-mu-is-joenaidi-m-pd-i.jpg"
+    // Pembentuk path otomatis: mis. "04" + "Dr. Abdul Mu'is Joenaidi, M.Pd.I." -> "assets/gtk/04-dr-abdul-mu-is-joenaidi-m-pd-i.jpg"
     function getPhotoPath(person) {
       if (person.photo) return person.photo;
       const slug = person.name
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '');
-      return `asset/gtk/${person.num}-${slug}.jpg`;
+      return `assets/gtk/${person.num}-${slug}.jpg`;
     }
 
     const grid = document.getElementById('directoryGrid');
