@@ -609,9 +609,30 @@
       .avatar-circle { width: 88px; height: 88px; font-size: 1.5rem; }
     }
   </style>
+  <style>
+html.smayo-embedded, html.smayo-embedded body {
+  height:auto !important; min-height:0 !important; margin:0;
+}
+#smayo-embed-root { display:flow-root; width:100%; min-width:0; }
+html.smayo-embedded #smayo-embed-root { height:auto !important; min-height:0 !important; }
+html.smayo-embedded body { padding-bottom:0; }
+html.smayo-embedded #smayo-embed-root { padding-bottom:3rem; }
+html.smayo-embedded main.container { max-width:none; }
+html.smayo-embedded .modal-backdrop {
+  position:absolute; top:var(--smayo-visible-top, 0px); bottom:auto;
+  height:var(--smayo-visible-height, 100vh);
+}
+html.smayo-embedded .modal-card { max-height:100%; overflow:auto; }
+@media(max-width:600px) {
+  .search-box { min-width:0; flex:1 1 100%; }
+  .grid { grid-template-columns:repeat(auto-fill,minmax(min(165px,100%),1fr)); }
+}
+  </style>
+  <script>if (window.self !== window.top) document.documentElement.classList.add('smayo-embedded');</script>
 </head>
 <body>
 
+  <div id="smayo-embed-root">
   <!-- Header -->
   <header class="hero">
     <div class="hero-badge">
@@ -685,6 +706,7 @@
       </div>
     </section>
   </main>
+  </div>
 
   <!-- Modal Profil -->
   <div class="modal-backdrop" id="profileModal" onclick="closeModal(event)">
@@ -873,8 +895,8 @@
         grid.appendChild(card);
       });
 
-      lucide.createIcons();
-      notifyParentHeight();
+      if (window.lucide) lucide.createIcons();
+      if (window.smayoNotifyHeight) window.smayoNotifyHeight();
     }
 
     // Filter Chip Clicks
@@ -919,14 +941,65 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    // Auto-resize helper for Blogspot iframe
-    function notifyParentHeight() {
-      const height = document.documentElement.scrollHeight;
-      window.parent.postMessage({ type: 'smayo-resize', height: height }, '*');
-    }
-
-    window.addEventListener('resize', notifyParentHeight);
     renderCards();
+  </script>
+  <!-- SMAYO V2.7: auto resize -->
+  <script>
+(function () {
+  'use strict';
+  if (window.self === window.top) return;
+  var parentOrigin = 'https://sman1yosowilangun.blogspot.com';
+  var root = document.getElementById('smayo-embed-root');
+  if (!root) return;
+  document.documentElement.classList.add('smayo-embedded');
+  var lastHeight = 0, pending = false;
+  var visibleTop = 0, visibleHeight = 0;
+  function sendHeight(force) {
+    var height = Math.ceil(root.getBoundingClientRect().height);
+    if (height > 0 && (force || height !== lastHeight)) {
+      lastHeight = height;
+      window.parent.postMessage({type:'smayo-alumni-resize', height:height}, parentOrigin);
+    }
+    placeOverlays();
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; sendHeight(false); });
+  }
+  function placeOverlays() {
+    var toast = document.getElementById('toast-container');
+    if (toast) toast.style.top = Math.max(0, Math.min(visibleTop + 12, Math.max(0, lastHeight - toast.offsetHeight - 12))) + 'px';
+    if (visibleHeight > 0) {
+      document.documentElement.style.setProperty('--smayo-visible-top', Math.max(0, visibleTop) + 'px');
+      document.documentElement.style.setProperty('--smayo-visible-height', visibleHeight + 'px');
+    }
+  }
+  window.addEventListener('message', function (event) {
+    if (event.origin !== parentOrigin || event.source !== window.parent || !event.data) return;
+    if (event.data.type === 'smayo-alumni-request-size') sendHeight(true);
+    if (event.data.type === 'smayo-alumni-viewport') {
+      visibleTop = Math.max(0, Number(event.data.top) || 0);
+      visibleHeight = Math.max(0, Number(event.data.height) || 0);
+      placeOverlays();
+    }
+  });
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(root);
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(root, {childList:true, subtree:true, attributes:true, characterData:true});
+    var toast = document.getElementById('toast-container');
+    if (toast) new MutationObserver(placeOverlays).observe(toast, {childList:true});
+  }
+  window.addEventListener('load', schedule);
+  window.addEventListener('resize', schedule);
+  root.addEventListener('load', schedule, true);
+  if (document.fonts) document.fonts.ready.then(schedule);
+  window.smayoNotifyHeight = schedule;
+  window.smayoScrollTop = function () {
+    window.parent.postMessage({type:'smayo-alumni-scroll-top'}, parentOrigin);
+  };
+  schedule();
+})();
   </script>
 </body>
 </html>
