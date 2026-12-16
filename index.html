@@ -619,8 +619,8 @@ html.smayo-embedded body { padding-bottom:0; }
 html.smayo-embedded #smayo-embed-root { padding-bottom:3rem; }
 html.smayo-embedded main.container { max-width:none; }
 html.smayo-embedded .modal-backdrop {
-  position:absolute; top:var(--smayo-visible-top, 0px); bottom:auto;
-  height:var(--smayo-visible-height, 100vh);
+  position:absolute; top:var(--smayo-modal-top, 0px); bottom:auto;
+  height:var(--smayo-modal-height, 100vh);
 }
 html.smayo-embedded .modal-card { max-height:100%; overflow:auto; }
 @media(max-width:600px) {
@@ -867,7 +867,16 @@ html.smayo-embedded .modal-card { max-height:100%; overflow:auto; }
       filtered.forEach((person) => {
         const card = document.createElement('article');
         card.className = 'card';
-        card.onclick = () => openModal(person);
+        card.onclick = (event) => openModal(person, event.currentTarget);
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', 'Lihat detail profil ' + person.name);
+        card.onkeydown = (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openModal(person, event.currentTarget);
+          }
+        };
 
         const initials = getInitials(person.name);
         const photoUrl = getPhotoPath(person);
@@ -912,7 +921,7 @@ html.smayo-embedded .modal-card { max-height:100%; overflow:auto; }
     searchInput.addEventListener('input', renderCards);
 
     // Modal Logic
-    function openModal(person) {
+    function openModal(person, anchor) {
       const modal = document.getElementById('profileModal');
       const header = document.getElementById('modalHeader');
       const avatar = document.getElementById('modalAvatar');
@@ -928,6 +937,7 @@ html.smayo-embedded .modal-card { max-height:100%; overflow:auto; }
       document.getElementById('modalCategory').textContent = person.category === 'guru' ? 'Tenaga Pendidik (Guru)' : 'Tenaga Kependidikan (TAS)';
       document.getElementById('modalTask').textContent = person.role;
 
+      if (window.smayoPlaceModal) window.smayoPlaceModal(anchor);
       modal.classList.add('open');
     }
 
@@ -943,7 +953,7 @@ html.smayo-embedded .modal-card { max-height:100%; overflow:auto; }
 
     renderCards();
   </script>
-  <!-- SMAYO V2.7: auto resize -->
+  <!-- SMAYO V2.8: auto resize and viewport aware profile -->
   <script>
 (function () {
   'use strict';
@@ -953,51 +963,67 @@ html.smayo-embedded .modal-card { max-height:100%; overflow:auto; }
   if (!root) return;
   document.documentElement.classList.add('smayo-embedded');
   var lastHeight = 0, pending = false;
-  var visibleTop = 0, visibleHeight = 0;
+  var visibleTop = 0, visibleHeight = 0, anchorY = 0;
   function sendHeight(force) {
     var height = Math.ceil(root.getBoundingClientRect().height);
     if (height > 0 && (force || height !== lastHeight)) {
       lastHeight = height;
       window.parent.postMessage({type:'smayo-alumni-resize', height:height}, parentOrigin);
     }
-    placeOverlays();
+    placeModal();
   }
   function schedule() {
     if (pending) return;
     pending = true;
     requestAnimationFrame(function () { pending = false; sendHeight(false); });
   }
-  function placeOverlays() {
-    var toast = document.getElementById('toast-container');
-    if (toast) toast.style.top = Math.max(0, Math.min(visibleTop + 12, Math.max(0, lastHeight - toast.offsetHeight - 12))) + 'px';
+  function placeModal() {
+    var rootHeight = Math.ceil(root.getBoundingClientRect().height);
+    var localTop = Math.max(0, window.scrollY);
+    var viewportHeight = Math.max(1, window.innerHeight);
+    var top, height;
     if (visibleHeight > 0) {
-      document.documentElement.style.setProperty('--smayo-visible-top', Math.max(0, visibleTop) + 'px');
-      document.documentElement.style.setProperty('--smayo-visible-height', visibleHeight + 'px');
+      top = localTop + visibleTop;
+      height = Math.min(visibleHeight, viewportHeight, rootHeight - top);
+    } else {
+      // Until Blogger sends the actual visible viewport, center near the clicked card.
+      height = Math.min(560, viewportHeight, rootHeight);
+      top = Math.max(localTop, Math.min(anchorY - height / 2, localTop + viewportHeight - height));
     }
+    height = Math.max(1, Math.min(height, rootHeight));
+    top = Math.max(0, Math.min(top, rootHeight - height));
+    document.documentElement.style.setProperty('--smayo-modal-top', top + 'px');
+    document.documentElement.style.setProperty('--smayo-modal-height', height + 'px');
   }
+  window.smayoPlaceModal = function (anchor) {
+    if (anchor && anchor.getBoundingClientRect) {
+      var rect = anchor.getBoundingClientRect();
+      anchorY = window.scrollY + rect.top + rect.height / 2;
+    } else {
+      anchorY = window.scrollY + window.innerHeight / 2;
+    }
+    placeModal();
+    window.parent.postMessage({type:'smayo-alumni-viewport-request'}, parentOrigin);
+  };
   window.addEventListener('message', function (event) {
     if (event.origin !== parentOrigin || event.source !== window.parent || !event.data) return;
     if (event.data.type === 'smayo-alumni-request-size') sendHeight(true);
     if (event.data.type === 'smayo-alumni-viewport') {
       visibleTop = Math.max(0, Number(event.data.top) || 0);
       visibleHeight = Math.max(0, Number(event.data.height) || 0);
-      placeOverlays();
+      placeModal();
     }
   });
   if (window.ResizeObserver) new ResizeObserver(schedule).observe(root);
   if (window.MutationObserver) {
     new MutationObserver(schedule).observe(root, {childList:true, subtree:true, attributes:true, characterData:true});
-    var toast = document.getElementById('toast-container');
-    if (toast) new MutationObserver(placeOverlays).observe(toast, {childList:true});
   }
   window.addEventListener('load', schedule);
   window.addEventListener('resize', schedule);
+  window.addEventListener('scroll', placeModal, {passive:true});
   root.addEventListener('load', schedule, true);
   if (document.fonts) document.fonts.ready.then(schedule);
   window.smayoNotifyHeight = schedule;
-  window.smayoScrollTop = function () {
-    window.parent.postMessage({type:'smayo-alumni-scroll-top'}, parentOrigin);
-  };
   schedule();
 })();
   </script>
